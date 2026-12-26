@@ -1,0 +1,12 @@
+# Microsoft sample database backups (download separately, see backups/README.md)
+backups/*.bak
+
+# Visual Studio / SSDT local files
+*.user
+.vs/
+bin/
+obj/
+
+# OS
+.DS_Store
+Thumbs.db

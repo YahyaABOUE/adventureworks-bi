@@ -1,0 +1,24 @@
+Le contexte de la base de données a été modifié en 'sample_dwh'.
+Avertissement : la valeur NULL est éliminée par un agrégat ou par une autre opération SET.
+
+(1 lignes affectées)
+
+(1 lignes affectées)
+
+(1 lignes affectées)
+Inserted UpdatedType1 Expired
+-------- ------------ -------
+1 1 2
+CustomerKey CustomerDwKey CurrentFlag ValidFrom ValidTo MaritalStatus
+----------- ------------- ----------- --------- ------- -------------
+AW00011000 1 1 1900-01-01 00:00:00.000 NULL M
+AW00011001 2 0 1900-01-01 00:00:00.000 2026-12-23 21:20:53.172 S
+AW00011001 18485 1 2026-12-23 21:20:53.172 NULL M
+AW00011002 3 0 1900-01-01 00:00:00.000 2026-12-23 21:20:53.172 M
+
+(4 lignes affectées)
+Result
+------
+PASS: Type 1, Type 2, and deletion. Test changes rolled back.
+
+(1 lignes affectées)

@@ -1,0 +1,3 @@
+﻿SELECT {[Measures].[Order Quantity],[Measures].[Sales Amount]} ON COLUMNS,
+TOPCOUNT(NONEMPTY([Product].[Product Key].[Product Key].MEMBERS,[Measures].[Order Quantity]),10,[Measures].[Order Quantity]) ON ROWS
+FROM [InternetSalesCube]

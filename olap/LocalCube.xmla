@@ -1,0 +1,1004 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Create xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ObjectDefinition>
+    <Database xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500">
+      <ID>MiniProjetBIA</ID>
+      <Name>MiniProjetBIA</Name>
+      <Dimensions>
+        <Dimension>
+          <ID>Date</ID>
+          <Name>Date</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>AdventureWorksDW</DataSourceViewID>
+          </Source>
+          <Type>Time</Type>
+          <Attributes>
+            <Attribute>
+              <ID>Date Key</ID>
+              <Name>Date Key</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimDate</TableID>
+                    <ColumnID>DateKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Full Date</AttributeID>
+                  <Name>Full Date</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>Calendar Year</ID>
+              <Name>Calendar Year</Name>
+              <Type>Years</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimDate</TableID>
+                    <ColumnID>CalendarYear</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>Calendar Semester</ID>
+              <Name>Calendar Semester</Name>
+              <Type>HalfYears</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimDate</TableID>
+                    <ColumnID>CalendarYear</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimDate</TableID>
+                    <ColumnID>CalendarSemester</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>100</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimDate</TableID>
+                  <ColumnID>SemesterCaption</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Calendar Year</AttributeID>
+                  <Name>Calendar Year</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>Calendar Quarter</ID>
+              <Name>Calendar Quarter</Name>
+              <Type>Quarters</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimDate</TableID>
+                    <ColumnID>CalendarYear</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimDate</TableID>
+                    <ColumnID>CalendarQuarter</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>100</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimDate</TableID>
+                  <ColumnID>QuarterCaption</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Calendar Semester</AttributeID>
+                  <Name>Calendar Semester</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>English Month Name</ID>
+              <Name>English Month Name</Name>
+              <Type>Months</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimDate</TableID>
+                    <ColumnID>CalendarYear</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimDate</TableID>
+                    <ColumnID>MonthNumberOfYear</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>100</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimDate</TableID>
+                  <ColumnID>EnglishMonthName</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Calendar Quarter</AttributeID>
+                  <Name>Calendar Quarter</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>Full Date</ID>
+              <Name>Full Date</Name>
+              <Type>Date</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Date</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimDate</TableID>
+                    <ColumnID>FullDateAlternateKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>English Month Name</AttributeID>
+                  <Name>English Month Name</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <ID>Calendar</ID>
+              <Name>Calendar</Name>
+              <Levels>
+                <Level>
+                  <ID>Calendar Year</ID>
+                  <Name>Calendar Year</Name>
+                  <SourceAttributeID>Calendar Year</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Calendar Semester</ID>
+                  <Name>Calendar Semester</Name>
+                  <SourceAttributeID>Calendar Semester</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Calendar Quarter</ID>
+                  <Name>Calendar Quarter</Name>
+                  <SourceAttributeID>Calendar Quarter</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>English Month Name</ID>
+                  <Name>English Month Name</Name>
+                  <SourceAttributeID>English Month Name</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>Full Date</ID>
+                  <Name>Full Date</Name>
+                  <SourceAttributeID>Full Date</SourceAttributeID>
+                </Level>
+              </Levels>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <ID>Customer</ID>
+          <Name>Customer</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>AdventureWorksDW</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Customer Key</ID>
+              <Name>Customer Key</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimCustomer</TableID>
+                    <ColumnID>CustomerKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>100</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimCustomer</TableID>
+                  <ColumnID>FullName</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Gender</AttributeID>
+                  <Name>Gender</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>Marital Status</AttributeID>
+                  <Name>Marital Status</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>City</AttributeID>
+                  <Name>City</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>Gender</ID>
+              <Name>Gender</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimCustomer</TableID>
+                    <ColumnID>Gender</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>Marital Status</ID>
+              <Name>Marital Status</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimCustomer</TableID>
+                    <ColumnID>MaritalStatus</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>Country</ID>
+              <Name>Country</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimCustomer</TableID>
+                    <ColumnID>EnglishCountryRegionName</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>State Province</ID>
+              <Name>State Province</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimCustomer</TableID>
+                    <ColumnID>EnglishCountryRegionName</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimCustomer</TableID>
+                    <ColumnID>StateProvinceName</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>100</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimCustomer</TableID>
+                  <ColumnID>StateProvinceName</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Country</AttributeID>
+                  <Name>Country</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>City</ID>
+              <Name>City</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimCustomer</TableID>
+                    <ColumnID>EnglishCountryRegionName</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimCustomer</TableID>
+                    <ColumnID>StateProvinceName</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimCustomer</TableID>
+                    <ColumnID>City</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>100</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimCustomer</TableID>
+                  <ColumnID>City</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>State Province</AttributeID>
+                  <Name>State Province</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <ID>Location</ID>
+              <Name>Location</Name>
+              <Levels>
+                <Level>
+                  <ID>Country</ID>
+                  <Name>Country</Name>
+                  <SourceAttributeID>Country</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>State Province</ID>
+                  <Name>State Province</Name>
+                  <SourceAttributeID>State Province</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>City</ID>
+                  <Name>City</Name>
+                  <SourceAttributeID>City</SourceAttributeID>
+                </Level>
+              </Levels>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <ID>Geography</ID>
+          <Name>Geography</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>AdventureWorksDW</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Geography Key</ID>
+              <Name>Geography Key</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimGeography</TableID>
+                    <ColumnID>GeographyKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>100</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimGeography</TableID>
+                  <ColumnID>City</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>City</AttributeID>
+                  <Name>City</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>Country</ID>
+              <Name>Country</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimGeography</TableID>
+                    <ColumnID>EnglishCountryRegionName</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>State Province</ID>
+              <Name>State Province</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimGeography</TableID>
+                    <ColumnID>EnglishCountryRegionName</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimGeography</TableID>
+                    <ColumnID>StateProvinceName</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>100</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimGeography</TableID>
+                  <ColumnID>StateProvinceName</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Country</AttributeID>
+                  <Name>Country</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>City</ID>
+              <Name>City</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimGeography</TableID>
+                    <ColumnID>EnglishCountryRegionName</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimGeography</TableID>
+                    <ColumnID>StateProvinceName</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimGeography</TableID>
+                    <ColumnID>City</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>100</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimGeography</TableID>
+                  <ColumnID>City</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>State Province</AttributeID>
+                  <Name>State Province</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <ID>Location</ID>
+              <Name>Location</Name>
+              <Levels>
+                <Level>
+                  <ID>Country</ID>
+                  <Name>Country</Name>
+                  <SourceAttributeID>Country</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>State Province</ID>
+                  <Name>State Province</Name>
+                  <SourceAttributeID>State Province</SourceAttributeID>
+                </Level>
+                <Level>
+                  <ID>City</ID>
+                  <Name>City</Name>
+                  <SourceAttributeID>City</SourceAttributeID>
+                </Level>
+              </Levels>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <ID>Product</ID>
+          <Name>Product</Name>
+          <Source xsi:type="DataSourceViewBinding">
+            <DataSourceViewID>AdventureWorksDW</DataSourceViewID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>Product Key</ID>
+              <Name>Product Key</Name>
+              <Usage>Key</Usage>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimProduct</TableID>
+                    <ColumnID>ProductKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <NameColumn>
+                <DataType>WChar</DataType>
+                <DataSize>100</DataSize>
+                <Source xsi:type="ColumnBinding">
+                  <TableID>DimProduct</TableID>
+                  <ColumnID>EnglishProductName</ColumnID>
+                </Source>
+              </NameColumn>
+              <AttributeRelationships>
+                <AttributeRelationship>
+                  <AttributeID>Color</AttributeID>
+                  <Name>Color</Name>
+                </AttributeRelationship>
+                <AttributeRelationship>
+                  <AttributeID>Size</AttributeID>
+                  <Name>Size</Name>
+                </AttributeRelationship>
+              </AttributeRelationships>
+            </Attribute>
+            <Attribute>
+              <ID>Color</ID>
+              <Name>Color</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimProduct</TableID>
+                    <ColumnID>Color</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>Size</ID>
+              <Name>Size</Name>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>100</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>DimProduct</TableID>
+                    <ColumnID>Size</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Cubes>
+        <Cube>
+          <ID>InternetSalesCube</ID>
+          <Name>InternetSalesCube</Name>
+          <Dimensions>
+            <Dimension>
+              <ID>Date</ID>
+              <Name>Date</Name>
+              <DimensionID>Date</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Date Key</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Calendar Year</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Calendar Semester</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Calendar Quarter</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>English Month Name</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Full Date</AttributeID>
+                </Attribute>
+              </Attributes>
+              <Hierarchies>
+                <Hierarchy>
+                  <HierarchyID>Calendar</HierarchyID>
+                </Hierarchy>
+              </Hierarchies>
+            </Dimension>
+            <Dimension>
+              <ID>Customer</ID>
+              <Name>Customer</Name>
+              <DimensionID>Customer</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Customer Key</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Gender</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Marital Status</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Country</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>State Province</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>City</AttributeID>
+                </Attribute>
+              </Attributes>
+              <Hierarchies>
+                <Hierarchy>
+                  <HierarchyID>Location</HierarchyID>
+                </Hierarchy>
+              </Hierarchies>
+            </Dimension>
+            <Dimension>
+              <ID>Geography</ID>
+              <Name>Geography</Name>
+              <DimensionID>Geography</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Geography Key</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Country</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>State Province</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>City</AttributeID>
+                </Attribute>
+              </Attributes>
+              <Hierarchies>
+                <Hierarchy>
+                  <HierarchyID>Location</HierarchyID>
+                </Hierarchy>
+              </Hierarchies>
+            </Dimension>
+            <Dimension>
+              <ID>Product</ID>
+              <Name>Product</Name>
+              <DimensionID>Product</DimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Product Key</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Color</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Size</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+          </Dimensions>
+          <MeasureGroups>
+            <MeasureGroup>
+              <ID>Internet Sales</ID>
+              <Name>Internet Sales</Name>
+              <Measures>
+                <Measure>
+                  <ID>Sales Amount</ID>
+                  <Name>Sales Amount</Name>
+                  <Source>
+                    <DataType>Currency</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>FactInternetSales</TableID>
+                      <ColumnID>SalesAmount</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0.00</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Order Quantity</ID>
+                  <Name>Order Quantity</Name>
+                  <DataType>Integer</DataType>
+                  <Source>
+                    <DataType>Integer</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>FactInternetSales</TableID>
+                      <ColumnID>OrderQuantity</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0</FormatString>
+                </Measure>
+                <Measure>
+                  <ID>Discount Amount</ID>
+                  <Name>Discount Amount</Name>
+                  <Source>
+                    <DataType>Currency</DataType>
+                    <Source xsi:type="ColumnBinding">
+                      <TableID>FactInternetSales</TableID>
+                      <ColumnID>DiscountAmount</ColumnID>
+                    </Source>
+                  </Source>
+                  <FormatString>#,##0.00</FormatString>
+                </Measure>
+              </Measures>
+              <StorageMode>Molap</StorageMode>
+              <ProcessingMode>Regular</ProcessingMode>
+              <Dimensions>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Date</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Date Key</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactInternetSales</TableID>
+                            <ColumnID>OrderDateKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Customer</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Customer Key</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactInternetSales</TableID>
+                            <ColumnID>CustomerKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Geography</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Geography Key</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactInternetSales</TableID>
+                            <ColumnID>GeographyKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension xsi:type="RegularMeasureGroupDimension">
+                  <CubeDimensionID>Product</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Product Key</AttributeID>
+                      <KeyColumns>
+                        <KeyColumn>
+                          <DataType>Integer</DataType>
+                          <Source xsi:type="ColumnBinding">
+                            <TableID>FactInternetSales</TableID>
+                            <ColumnID>ProductKey</ColumnID>
+                          </Source>
+                        </KeyColumn>
+                      </KeyColumns>
+                      <Type>Granularity</Type>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+              <Partitions>
+                <Partition>
+                  <ID>Sales</ID>
+                  <Name>Sales</Name>
+                  <Source xsi:type="DsvTableBinding">
+                    <DataSourceViewID>AdventureWorksDW</DataSourceViewID>
+                    <TableID>FactInternetSales</TableID>
+                  </Source>
+                  <StorageMode>Molap</StorageMode>
+                  <ProcessingMode>Regular</ProcessingMode>
+                </Partition>
+              </Partitions>
+            </MeasureGroup>
+          </MeasureGroups>
+          <Source>
+            <DataSourceViewID>AdventureWorksDW</DataSourceViewID>
+          </Source>
+          <MdxScripts>
+            <MdxScript>
+              <ID>MdxScript</ID>
+              <Name>MdxScript</Name>
+              <Commands>
+                <Command>
+                  <Text>CALCULATE;</Text>
+                </Command>
+              </Commands>
+            </MdxScript>
+          </MdxScripts>
+        </Cube>
+      </Cubes>
+      <DataSources>
+        <DataSource xsi:type="RelationalDataSource">
+          <ID>AdventureWorksDW2017</ID>
+          <Name>AdventureWorksDW2017</Name>
+          <ConnectionString>Provider=MSOLEDBSQL;Data Source=localhost;Initial Catalog=AdventureWorksDW2017;Integrated Security=SSPI;TrustServerCertificate=True;</ConnectionString>
+          <ImpersonationInfo>
+            <ImpersonationMode>ImpersonateServiceAccount</ImpersonationMode>
+          </ImpersonationInfo>
+          <Timeout>PT0S</Timeout>
+        </DataSource>
+      </DataSources>
+      <DataSourceViews>
+        <DataSourceView>
+          <ID>AdventureWorksDW</ID>
+          <Name>AdventureWorksDW</Name>
+          <DataSourceID>AdventureWorksDW2017</DataSourceID>
+          <Schema>
+            <xs:schema id="AdventureWorksDW" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+              <xs:element name="AdventureWorksDW" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+                <xs:complexType>
+                  <xs:choice minOccurs="0" maxOccurs="unbounded">
+                    <xs:element name="DimDate" msprop:QueryDefinition="SELECT DateKey, FullDateAlternateKey, EnglishMonthName, MonthNumberOfYear,&#xD;&#xA;       CalendarQuarter, CalendarYear, CalendarSemester,&#xD;&#xA;       CONCAT(CalendarYear, ' H', CalendarSemester) AS SemesterCaption,&#xD;&#xA;       CONCAT(CalendarYear, ' Q', CalendarQuarter) AS QuarterCaption&#xD;&#xA;FROM dbo.DimDate" msprop:FriendlyName="DimDate" msprop:TableType="View">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="DateKey" type="xs:int" />
+                          <xs:element name="FullDateAlternateKey" type="xs:dateTime" minOccurs="0" />
+                          <xs:element name="EnglishMonthName" type="xs:string" minOccurs="0" />
+                          <xs:element name="MonthNumberOfYear" type="xs:unsignedByte" minOccurs="0" />
+                          <xs:element name="CalendarQuarter" type="xs:unsignedByte" minOccurs="0" />
+                          <xs:element name="CalendarYear" type="xs:short" minOccurs="0" />
+                          <xs:element name="CalendarSemester" type="xs:unsignedByte" minOccurs="0" />
+                          <xs:element name="SemesterCaption" type="xs:string" minOccurs="0" />
+                          <xs:element name="QuarterCaption" type="xs:string" minOccurs="0" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="DimGeography" msprop:DbTableName="DimGeography" msprop:FriendlyName="DimGeography" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="GeographyKey" type="xs:int" />
+                          <xs:element name="City" type="xs:string" minOccurs="0" />
+                          <xs:element name="StateProvinceName" type="xs:string" minOccurs="0" />
+                          <xs:element name="EnglishCountryRegionName" type="xs:string" minOccurs="0" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="DimCustomer" msprop:QueryDefinition="SELECT c.CustomerKey, c.GeographyKey,&#xD;&#xA;       CONCAT(c.FirstName, ' ', c.LastName) AS FullName, c.Gender, c.MaritalStatus,&#xD;&#xA;       g.City, g.StateProvinceName, g.EnglishCountryRegionName&#xD;&#xA;FROM dbo.DimCustomer AS c&#xD;&#xA;JOIN dbo.DimGeography AS g ON c.GeographyKey = g.GeographyKey" msprop:FriendlyName="DimCustomer" msprop:TableType="View">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="CustomerKey" type="xs:int" />
+                          <xs:element name="GeographyKey" type="xs:int" minOccurs="0" />
+                          <xs:element name="FullName" type="xs:string" minOccurs="0" />
+                          <xs:element name="Gender" type="xs:string" minOccurs="0" />
+                          <xs:element name="MaritalStatus" type="xs:string" minOccurs="0" />
+                          <xs:element name="City" type="xs:string" minOccurs="0" />
+                          <xs:element name="StateProvinceName" type="xs:string" minOccurs="0" />
+                          <xs:element name="EnglishCountryRegionName" type="xs:string" minOccurs="0" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="DimProduct" msprop:DbTableName="DimProduct" msprop:FriendlyName="DimProduct" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="ProductKey" type="xs:int" />
+                          <xs:element name="EnglishProductName" type="xs:string" minOccurs="0" />
+                          <xs:element name="Color" type="xs:string" minOccurs="0" />
+                          <xs:element name="Size" type="xs:string" minOccurs="0" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="FactInternetSales" msprop:QueryDefinition="SELECT f.SalesOrderNumber, f.SalesOrderLineNumber, f.OrderDateKey, f.CustomerKey,&#xD;&#xA;       c.GeographyKey, f.ProductKey, f.SalesAmount, CAST(f.OrderQuantity AS int) AS OrderQuantity, f.DiscountAmount&#xD;&#xA;FROM dbo.FactInternetSales AS f&#xD;&#xA;JOIN dbo.DimCustomer AS c ON c.CustomerKey = f.CustomerKey" msprop:FriendlyName="FactInternetSales" msprop:TableType="View">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="SalesOrderNumber" type="xs:string" />
+                          <xs:element name="SalesOrderLineNumber" type="xs:unsignedByte" />
+                          <xs:element name="OrderDateKey" type="xs:int" minOccurs="0" />
+                          <xs:element name="CustomerKey" type="xs:int" minOccurs="0" />
+                          <xs:element name="GeographyKey" type="xs:int" minOccurs="0" />
+                          <xs:element name="ProductKey" type="xs:int" minOccurs="0" />
+                          <xs:element name="SalesAmount" type="xs:decimal" minOccurs="0" />
+                          <xs:element name="OrderQuantity" type="xs:int" minOccurs="0" />
+                          <xs:element name="DiscountAmount" type="xs:decimal" minOccurs="0" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:choice>
+                </xs:complexType>
+                <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//DimDate" />
+                  <xs:field xpath="DateKey" />
+                </xs:unique>
+                <xs:unique name="DimGeography_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//DimGeography" />
+                  <xs:field xpath="GeographyKey" />
+                </xs:unique>
+                <xs:unique name="DimCustomer_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//DimCustomer" />
+                  <xs:field xpath="CustomerKey" />
+                </xs:unique>
+                <xs:unique name="DimProduct_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//DimProduct" />
+                  <xs:field xpath="ProductKey" />
+                </xs:unique>
+                <xs:unique name="FactInternetSales_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+                  <xs:selector xpath=".//FactInternetSales" />
+                  <xs:field xpath="SalesOrderNumber" />
+                  <xs:field xpath="SalesOrderLineNumber" />
+                </xs:unique>
+              </xs:element>
+              <xs:annotation>
+                <xs:appinfo>
+                  <msdata:Relationship name="DimGeography_DimCustomer" msdata:parent="DimGeography" msdata:child="DimCustomer" msdata:parentkey="GeographyKey" msdata:childkey="GeographyKey" />
+                  <msdata:Relationship name="DimDate_FactInternetSales" msdata:parent="DimDate" msdata:child="FactInternetSales" msdata:parentkey="DateKey" msdata:childkey="OrderDateKey" />
+                  <msdata:Relationship name="DimCustomer_FactInternetSales" msdata:parent="DimCustomer" msdata:child="FactInternetSales" msdata:parentkey="CustomerKey" msdata:childkey="CustomerKey" />
+                  <msdata:Relationship name="DimProduct_FactInternetSales" msdata:parent="DimProduct" msdata:child="FactInternetSales" msdata:parentkey="ProductKey" msdata:childkey="ProductKey" />
+                  <msdata:Relationship name="DimGeography_FactInternetSales" msdata:parent="DimGeography" msdata:child="FactInternetSales" msdata:parentkey="GeographyKey" msdata:childkey="GeographyKey" />
+                </xs:appinfo>
+              </xs:annotation>
+            </xs:schema>
+            <AdventureWorksDW xmlns="" />
+          </Schema>
+        </DataSourceView>
+      </DataSourceViews>
+    </Database>
+  </ObjectDefinition>
+</Create>

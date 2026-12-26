@@ -1,0 +1,382 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" DTS:refId="Package" DTS:CreationDate="11/26/2026 3:07:54 PM" DTS:CreationName="Microsoft.Package" DTS:CreatorComputerName="localhost" DTS:CreatorName="MiniProjetBIA" DTS:Description="Populate the Adventure Works warehouse from the prepared staging tables." DTS:DTSID="{0CB21F33-9694-4DF7-9738-8A189606A0FF}" DTS:ExecutableType="Microsoft.Package" DTS:LastModifiedProductVersion="16.0.1000.6" DTS:LocaleID="1033" DTS:ObjectName="load_by_SSIS" DTS:VersionGUID="{6512512E-F401-49A3-B5B8-A2A9D40F6F7D}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager DTS:refId="Package.ConnectionManagers[Warehouse]" DTS:CreationName="OLEDB" DTS:DTSID="{D8E7EAB6-D07B-489C-9767-016578440108}" DTS:ObjectName="Warehouse">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager DTS:ConnectRetryCount="1" DTS:ConnectRetryInterval="5" DTS:ConnectionString="Data Source=localhost;Initial Catalog=sample_dwh;Provider=MSOLEDBSQL;Integrated Security=SSPI;TrustServerCertificate=True;"/>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables/>
+  <DTS:Executables><DTS:Executable DTS:refId="Package\Warehouse sequence" DTS:CreationName="STOCK:SEQUENCE" DTS:ExecutableType="STOCK:SEQUENCE" DTS:DTSID="{3573325A-5BDE-4BE6-8714-F06C2355CE2F}" DTS:ObjectName="Warehouse sequence"><DTS:Variables/><DTS:Executables><DTS:Executable DTS:refId="Package\Warehouse sequence\Load_Customers" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:DTSID="{6A746F4C-5726-4BA3-9312-0E9C3B8F6F60}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Load_Customers" DTS:ThreadHint="0">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{D8E7EAB6-D07B-489C-9767-016578440108}" SQLTask:SqlStatementSource="EXEC stg.RefreshCustomers; EXEC dbo.LoadCustomers @FullSnapshot=0;"/>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\Warehouse sequence\Load new products" DTS:CreationName="Microsoft.Pipeline" DTS:DelayValidation="True" DTS:DTSID="{AD1C17C6-48A2-490A-8E41-6DE5A48FF000}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="Load new products" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\Warehouse sequence\Load new products\Extract Products" componentClassID="Microsoft.OLEDBSource" contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7" description="OLE DB Source" name="Extract Products" usesDispositions="true" validateExternalMetadata="False" version="7">
+              <properties>
+                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset"/>
+                <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"/>
+                <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT p.ProductKey, p.EnglishProductName AS ProductName, p.Color, CAST(p.Size AS nvarchar(10)) AS Size,
+                     s.EnglishProductSubcategoryName AS SubcategoryName,
+                     c.EnglishProductCategoryName AS CategoryName
+              FROM AdventureWorksDW2017.dbo.DimProduct AS p
+              JOIN AdventureWorksDW2017.dbo.DimProductSubcategory AS s ON s.ProductSubcategoryKey = p.ProductSubcategoryKey
+              JOIN AdventureWorksDW2017.dbo.DimProductCategory AS c ON c.ProductCategoryKey = s.ProductCategoryKey
+              WHERE NOT EXISTS (SELECT 1 FROM dbo.Products AS d WHERE d.ProductKey = p.ProductKey)</property>
+                <property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable"/>
+                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
+                <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping"/>
+              </properties>
+              <connections>
+                <connection refId="Package\Warehouse sequence\Load new products\Extract Products.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Warehouse]" connectionManagerRefId="Package.ConnectionManagers[Warehouse]" description="The OLE DB runtime connection used to access the database." name="OleDbConnection"/>
+              </connections>
+              <outputs>
+                <output refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output]" name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[ProductKey]" dataType="i4" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].ExternalColumns[ProductKey]" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[ProductKey]" name="ProductKey" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[ProductName]" dataType="wstr" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].ExternalColumns[ProductName]" length="50" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[ProductName]" name="ProductName" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[Color]" dataType="wstr" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].ExternalColumns[Color]" length="15" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[Color]" name="Color" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[Size]" dataType="wstr" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].ExternalColumns[Size]" length="10" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[Size]" name="Size" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[SubcategoryName]" dataType="wstr" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].ExternalColumns[SubcategoryName]" length="50" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[SubcategoryName]" name="SubcategoryName" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[CategoryName]" dataType="wstr" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].ExternalColumns[CategoryName]" length="50" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[CategoryName]" name="CategoryName" truncationRowDisposition="FailComponent"/>
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].ExternalColumns[ProductKey]" dataType="i4" name="ProductKey"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].ExternalColumns[ProductName]" dataType="wstr" length="50" name="ProductName"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].ExternalColumns[Color]" dataType="wstr" length="15" name="Color"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].ExternalColumns[Size]" dataType="wstr" length="10" name="Size"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].ExternalColumns[SubcategoryName]" dataType="wstr" length="50" name="SubcategoryName"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].ExternalColumns[CategoryName]" dataType="wstr" length="50" name="CategoryName"/>
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output]" isErrorOut="true" name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[ProductKey]" dataType="i4" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[ProductKey]" name="ProductKey"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[ProductName]" dataType="wstr" length="50" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[ProductName]" name="ProductName"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[Color]" dataType="wstr" length="15" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[Color]" name="Color"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[Size]" dataType="wstr" length="10" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[Size]" name="Size"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[SubcategoryName]" dataType="wstr" length="50" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[SubcategoryName]" name="SubcategoryName"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[CategoryName]" dataType="wstr" length="50" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Error Output].Columns[CategoryName]" name="CategoryName"/>
+                  </outputColumns>
+                  <externalMetadataColumns/>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Warehouse sequence\Load new products\LoadProduct" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination" name="LoadProduct" usesDispositions="true" validateExternalMetadata="False" version="4">
+              <properties>
+                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[Products]</property>
+                <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"/>
+                <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"/>
+                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+                <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on." name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on." name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions"/>
+                <property dataType="System.Int32" description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on." name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection refId="Package\Warehouse sequence\Load new products\LoadProduct.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Warehouse]" connectionManagerRefId="Package.ConnectionManagers[Warehouse]" description="The OLE DB runtime connection used to access the database." name="OleDbConnection"/>
+              </connections>
+              <inputs>
+                <input refId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].Columns[ProductKey]" cachedDataType="i4" cachedName="ProductKey" externalMetadataColumnId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[ProductKey]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].Columns[ProductName]" cachedDataType="wstr" cachedLength="50" cachedName="ProductName" externalMetadataColumnId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].ExternalColumns[ProductName]" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[ProductName]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].Columns[Color]" cachedDataType="wstr" cachedLength="15" cachedName="Color" externalMetadataColumnId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].ExternalColumns[Color]" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[Color]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].Columns[Size]" cachedDataType="wstr" cachedLength="10" cachedName="Size" externalMetadataColumnId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].ExternalColumns[Size]" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[Size]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].Columns[SubcategoryName]" cachedDataType="wstr" cachedLength="50" cachedName="SubcategoryName" externalMetadataColumnId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].ExternalColumns[SubcategoryName]" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[SubcategoryName]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].Columns[CategoryName]" cachedDataType="wstr" cachedLength="50" cachedName="CategoryName" externalMetadataColumnId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].ExternalColumns[CategoryName]" lineageId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output].Columns[CategoryName]"/>
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]" dataType="i4" name="ProductKey"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].ExternalColumns[ProductName]" dataType="wstr" length="100" name="ProductName"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].ExternalColumns[Color]" dataType="wstr" length="20" name="Color"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].ExternalColumns[Size]" dataType="wstr" length="10" name="Size"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].ExternalColumns[SubcategoryName]" dataType="wstr" length="50" name="SubcategoryName"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input].ExternalColumns[CategoryName]" dataType="wstr" length="50" name="CategoryName"/>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\Warehouse sequence\Load new products\LoadProduct.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Warehouse sequence\Load new products\LoadProduct.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load new products\LoadProduct.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Warehouse sequence\Load new products\LoadProduct.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+                  </outputColumns>
+                  <externalMetadataColumns/>
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\Warehouse sequence\Load new products.Paths[OLE DB Source Output]" endId="Package\Warehouse sequence\Load new products\LoadProduct.Inputs[OLE DB Destination Input]" name="OLE DB Source Output" startId="Package\Warehouse sequence\Load new products\Extract Products.Outputs[OLE DB Source Output]"/>
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  <DTS:Executable DTS:refId="Package\Warehouse sequence\Load Dates" DTS:CreationName="Microsoft.Pipeline" DTS:DelayValidation="True" DTS:DTSID="{545E0D1D-6906-4E58-B9C0-D5DA88ACA92F}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="Load Dates" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\Warehouse sequence\Load Dates\Extract Dates" componentClassID="Microsoft.OLEDBSource" contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7" description="OLE DB Source" name="Extract Dates" usesDispositions="true" validateExternalMetadata="False" version="7">
+              <properties>
+                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset"/>
+                <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"/>
+                <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT d.DateKey, d.FullDateAlternateKey AS FullDate,
+       CAST(SUBSTRING(CONVERT(char(8),d.FullDateAlternateKey,112),5,2)
+            + N' ' + LEFT(d.EnglishMonthName,9) AS nvarchar(20)) AS MonthNumberName,
+       d.CalendarQuarter, d.CalendarYear, d.CalendarSemester
+FROM AdventureWorksDW2017.dbo.DimDate AS d
+WHERE NOT EXISTS (SELECT 1 FROM dbo.Dates AS target WHERE target.DateKey=d.DateKey)</property>
+                <property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable"/>
+                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
+                <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping"/>
+              </properties>
+              <connections>
+                <connection refId="Package\Warehouse sequence\Load Dates\Extract Dates.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Warehouse]" connectionManagerRefId="Package.ConnectionManagers[Warehouse]" description="The OLE DB runtime connection used to access the database." name="OleDbConnection"/>
+              </connections>
+              <outputs>
+                <output refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output]" name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[DateKey]" dataType="i4" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].ExternalColumns[DateKey]" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[DateKey]" name="DateKey" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[FullDate]" dataType="dbDate" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].ExternalColumns[FullDate]" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[FullDate]" name="FullDate" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[MonthNumberName]" dataType="wstr" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].ExternalColumns[MonthNumberName]" length="20" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[MonthNumberName]" name="MonthNumberName" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[CalendarQuarter]" dataType="ui1" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].ExternalColumns[CalendarQuarter]" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[CalendarQuarter]" name="CalendarQuarter" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[CalendarYear]" dataType="i2" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].ExternalColumns[CalendarYear]" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[CalendarYear]" name="CalendarYear" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[CalendarSemester]" dataType="ui1" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].ExternalColumns[CalendarSemester]" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[CalendarSemester]" name="CalendarSemester" truncationRowDisposition="FailComponent"/>
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].ExternalColumns[DateKey]" dataType="i4" name="DateKey"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].ExternalColumns[FullDate]" dataType="dbDate" name="FullDate"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].ExternalColumns[MonthNumberName]" dataType="wstr" length="20" name="MonthNumberName"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].ExternalColumns[CalendarQuarter]" dataType="ui1" name="CalendarQuarter"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].ExternalColumns[CalendarYear]" dataType="i2" name="CalendarYear"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].ExternalColumns[CalendarSemester]" dataType="ui1" name="CalendarSemester"/>
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output]" isErrorOut="true" name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[DateKey]" dataType="i4" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[DateKey]" name="DateKey"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[FullDate]" dataType="dbDate" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[FullDate]" name="FullDate"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[MonthNumberName]" dataType="wstr" length="20" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[MonthNumberName]" name="MonthNumberName"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[CalendarQuarter]" dataType="ui1" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[CalendarQuarter]" name="CalendarQuarter"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[CalendarYear]" dataType="i2" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[CalendarYear]" name="CalendarYear"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[CalendarSemester]" dataType="ui1" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Error Output].Columns[CalendarSemester]" name="CalendarSemester"/>
+                  </outputColumns>
+                  <externalMetadataColumns/>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Warehouse sequence\Load Dates\Insert Dates" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination" name="Insert Dates" usesDispositions="true" validateExternalMetadata="False" version="4">
+              <properties>
+                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[Dates]</property>
+                <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"/>
+                <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"/>
+                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+                <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on." name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on." name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions"/>
+                <property dataType="System.Int32" description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on." name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection refId="Package\Warehouse sequence\Load Dates\Insert Dates.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Warehouse]" connectionManagerRefId="Package.ConnectionManagers[Warehouse]" description="The OLE DB runtime connection used to access the database." name="OleDbConnection"/>
+              </connections>
+              <inputs>
+                <input refId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].Columns[DateKey]" cachedDataType="i4" cachedName="DateKey" externalMetadataColumnId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[DateKey]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].Columns[FullDate]" cachedDataType="dbDate" cachedName="FullDate" externalMetadataColumnId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].ExternalColumns[FullDate]" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[FullDate]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].Columns[MonthNumberName]" cachedDataType="wstr" cachedLength="20" cachedName="MonthNumberName" externalMetadataColumnId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].ExternalColumns[MonthNumberName]" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[MonthNumberName]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].Columns[CalendarQuarter]" cachedDataType="ui1" cachedName="CalendarQuarter" externalMetadataColumnId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].ExternalColumns[CalendarQuarter]" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[CalendarQuarter]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].Columns[CalendarYear]" cachedDataType="i2" cachedName="CalendarYear" externalMetadataColumnId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].ExternalColumns[CalendarYear]" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[CalendarYear]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].Columns[CalendarSemester]" cachedDataType="ui1" cachedName="CalendarSemester" externalMetadataColumnId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].ExternalColumns[CalendarSemester]" lineageId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output].Columns[CalendarSemester]"/>
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]" dataType="i4" name="DateKey"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].ExternalColumns[FullDate]" dataType="dbDate" name="FullDate"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].ExternalColumns[MonthNumberName]" dataType="wstr" length="20" name="MonthNumberName"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].ExternalColumns[CalendarQuarter]" dataType="ui1" name="CalendarQuarter"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].ExternalColumns[CalendarYear]" dataType="i2" name="CalendarYear"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input].ExternalColumns[CalendarSemester]" dataType="ui1" name="CalendarSemester"/>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\Warehouse sequence\Load Dates\Insert Dates.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Warehouse sequence\Load Dates\Insert Dates.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load Dates\Insert Dates.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Warehouse sequence\Load Dates\Insert Dates.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+                  </outputColumns>
+                  <externalMetadataColumns/>
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\Warehouse sequence\Load Dates.Paths[OLE DB Source Output]" endId="Package\Warehouse sequence\Load Dates\Insert Dates.Inputs[OLE DB Destination Input]" name="OLE DB Source Output" startId="Package\Warehouse sequence\Load Dates\Extract Dates.Outputs[OLE DB Source Output]"/>
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  <DTS:Executable DTS:refId="Package\Warehouse sequence\Load InternetSales" DTS:CreationName="Microsoft.Pipeline" DTS:DelayValidation="True" DTS:DTSID="{7F2339BF-0081-4456-9262-EBADB04BA9AD}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="Load InternetSales" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables/>
+      <DTS:ObjectData>
+        <pipeline version="1">
+          <components>
+            <component refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales" componentClassID="Microsoft.OLEDBSource" contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7" description="OLE DB Source" name="Extract InternetSales" usesDispositions="true" validateExternalMetadata="False" version="7">
+              <properties>
+                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset"/>
+                <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"/>
+                <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT f.SalesOrderNumber, f.SalesOrderLineNumber, customer.CustomerDwKey,
+       f.ProductKey, f.OrderDateKey AS DateKey, f.OrderQuantity,
+       f.SalesAmount, f.UnitPrice, f.DiscountAmount
+FROM AdventureWorksDW2017.dbo.FactInternetSales AS f
+LEFT JOIN AdventureWorksDW2017.dbo.DimCustomer AS src ON src.CustomerKey=f.CustomerKey
+LEFT JOIN dbo.Dates AS d ON d.DateKey=f.OrderDateKey
+LEFT JOIN dbo.Customers AS customer
+    ON customer.CustomerKey=src.CustomerAlternateKey COLLATE DATABASE_DEFAULT
+   AND COALESCE(f.OrderDate,d.FullDate)&gt;=customer.ValidFrom
+   AND (customer.ValidTo IS NULL OR COALESCE(f.OrderDate,d.FullDate)&lt;customer.ValidTo)
+WHERE NOT EXISTS (
+    SELECT 1 FROM dbo.InternetSales AS target
+    WHERE target.SalesOrderNumber=f.SalesOrderNumber COLLATE DATABASE_DEFAULT
+      AND target.SalesOrderLineNumber=f.SalesOrderLineNumber
+)</property>
+                <property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable"/>
+                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
+                <property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping"/>
+              </properties>
+              <connections>
+                <connection refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Warehouse]" connectionManagerRefId="Package.ConnectionManagers[Warehouse]" description="The OLE DB runtime connection used to access the database." name="OleDbConnection"/>
+              </connections>
+              <outputs>
+                <output refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output]" name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[SalesOrderNumber]" dataType="wstr" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[SalesOrderNumber]" length="20" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[SalesOrderNumber]" name="SalesOrderNumber" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[SalesOrderLineNumber]" dataType="ui1" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[SalesOrderLineNumber]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[SalesOrderLineNumber]" name="SalesOrderLineNumber" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[CustomerDwKey]" dataType="i4" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[CustomerDwKey]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[CustomerDwKey]" name="CustomerDwKey" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[ProductKey]" dataType="i4" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[ProductKey]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[ProductKey]" name="ProductKey" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[DateKey]" dataType="i4" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[DateKey]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[DateKey]" name="DateKey" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[OrderQuantity]" dataType="i2" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[OrderQuantity]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[OrderQuantity]" name="OrderQuantity" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[SalesAmount]" dataType="cy" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[SalesAmount]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[SalesAmount]" name="SalesAmount" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[UnitPrice]" dataType="cy" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[UnitPrice]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[UnitPrice]" name="UnitPrice" truncationRowDisposition="FailComponent"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[DiscountAmount]" dataType="cy" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[DiscountAmount]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[DiscountAmount]" name="DiscountAmount" truncationRowDisposition="FailComponent"/>
+                  </outputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[SalesOrderNumber]" dataType="wstr" length="20" name="SalesOrderNumber"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[SalesOrderLineNumber]" dataType="ui1" name="SalesOrderLineNumber"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[CustomerDwKey]" dataType="i4" name="CustomerDwKey"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[ProductKey]" dataType="i4" name="ProductKey"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[DateKey]" dataType="i4" name="DateKey"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[OrderQuantity]" dataType="i2" name="OrderQuantity"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[SalesAmount]" dataType="cy" name="SalesAmount"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[UnitPrice]" dataType="cy" name="UnitPrice"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].ExternalColumns[DiscountAmount]" dataType="cy" name="DiscountAmount"/>
+                  </externalMetadataColumns>
+                </output>
+                <output refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output]" isErrorOut="true" name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[SalesOrderNumber]" dataType="wstr" length="20" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[SalesOrderNumber]" name="SalesOrderNumber"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[SalesOrderLineNumber]" dataType="ui1" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[SalesOrderLineNumber]" name="SalesOrderLineNumber"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[CustomerDwKey]" dataType="i4" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[CustomerDwKey]" name="CustomerDwKey"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[ProductKey]" dataType="i4" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[ProductKey]" name="ProductKey"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[DateKey]" dataType="i4" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[DateKey]" name="DateKey"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[OrderQuantity]" dataType="i2" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[OrderQuantity]" name="OrderQuantity"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[SalesAmount]" dataType="cy" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[SalesAmount]" name="SalesAmount"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[UnitPrice]" dataType="cy" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[UnitPrice]" name="UnitPrice"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[DiscountAmount]" dataType="cy" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Error Output].Columns[DiscountAmount]" name="DiscountAmount"/>
+                  </outputColumns>
+                  <externalMetadataColumns/>
+                </output>
+              </outputs>
+            </component>
+            <component refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination" name="Insert InternetSales" usesDispositions="true" validateExternalMetadata="False" version="4">
+              <properties>
+                <property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+                <property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[InternetSales]</property>
+                <property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"/>
+                <property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"/>
+                <property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+                <property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+                <property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+                <property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on." name="FastLoadKeepIdentity">false</property>
+                <property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on." name="FastLoadKeepNulls">false</property>
+                <property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions"/>
+                <property dataType="System.Int32" description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on." name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Connections[OleDbConnection]" connectionManagerID="Package.ConnectionManagers[Warehouse]" connectionManagerRefId="Package.ConnectionManagers[Warehouse]" description="The OLE DB runtime connection used to access the database." name="OleDbConnection"/>
+              </connections>
+              <inputs>
+                <input refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].Columns[SalesOrderNumber]" cachedDataType="wstr" cachedLength="20" cachedName="SalesOrderNumber" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[SalesOrderNumber]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[SalesOrderNumber]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].Columns[SalesOrderLineNumber]" cachedDataType="ui1" cachedName="SalesOrderLineNumber" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[SalesOrderLineNumber]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[SalesOrderLineNumber]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].Columns[CustomerDwKey]" cachedDataType="i4" cachedName="CustomerDwKey" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[CustomerDwKey]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[CustomerDwKey]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].Columns[ProductKey]" cachedDataType="i4" cachedName="ProductKey" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[ProductKey]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].Columns[DateKey]" cachedDataType="i4" cachedName="DateKey" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[DateKey]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].Columns[OrderQuantity]" cachedDataType="i2" cachedName="OrderQuantity" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderQuantity]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[OrderQuantity]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].Columns[SalesAmount]" cachedDataType="cy" cachedName="SalesAmount" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[SalesAmount]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[SalesAmount]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].Columns[UnitPrice]" cachedDataType="cy" cachedName="UnitPrice" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[UnitPrice]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[UnitPrice]"/>
+                    <inputColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].Columns[DiscountAmount]" cachedDataType="cy" cachedName="DiscountAmount" externalMetadataColumnId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[DiscountAmount]" lineageId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output].Columns[DiscountAmount]"/>
+                  </inputColumns>
+                  <externalMetadataColumns isUsed="True">
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[SalesOrderNumber]" dataType="wstr" length="20" name="SalesOrderNumber"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[SalesOrderLineNumber]" dataType="ui1" name="SalesOrderLineNumber"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[CustomerDwKey]" dataType="i4" name="CustomerDwKey"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]" dataType="i4" name="ProductKey"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[DateKey]" dataType="i4" name="DateKey"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderQuantity]" dataType="i2" name="OrderQuantity"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[SalesAmount]" dataType="cy" name="SalesAmount"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[UnitPrice]" dataType="cy" name="UnitPrice"/>
+                    <externalMetadataColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input].ExternalColumns[DiscountAmount]" dataType="cy" name="DiscountAmount"/>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1"/>
+                    <outputColumn refId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2"/>
+                  </outputColumns>
+                  <externalMetadataColumns/>
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path refId="Package\Warehouse sequence\Load InternetSales.Paths[OLE DB Source Output]" endId="Package\Warehouse sequence\Load InternetSales\Insert InternetSales.Inputs[OLE DB Destination Input]" name="OLE DB Source Output" startId="Package\Warehouse sequence\Load InternetSales\Extract InternetSales.Outputs[OLE DB Source Output]"/>
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables><DTS:PrecedenceConstraints><DTS:PrecedenceConstraint DTS:refId="Package\Warehouse sequence.PrecedenceConstraints[Dimension 1]" DTS:CreationName="" DTS:DTSID="{7BF7530F-032A-43EF-AF6F-3813D2674785}" DTS:From="Package\Warehouse sequence\Load_Customers" DTS:LogicalAnd="True" DTS:ObjectName="Dimension 1" DTS:To="Package\Warehouse sequence\Load InternetSales"/><DTS:PrecedenceConstraint DTS:refId="Package\Warehouse sequence.PrecedenceConstraints[Dimension 2]" DTS:CreationName="" DTS:DTSID="{33A271B3-D7F2-42D1-B06C-900F3C0EFEB0}" DTS:From="Package\Warehouse sequence\Load new products" DTS:LogicalAnd="True" DTS:ObjectName="Dimension 2" DTS:To="Package\Warehouse sequence\Load InternetSales"/><DTS:PrecedenceConstraint DTS:refId="Package\Warehouse sequence.PrecedenceConstraints[Dimension 3]" DTS:CreationName="" DTS:DTSID="{02BB6D2F-9156-4A17-8A8C-C5F3695395E7}" DTS:From="Package\Warehouse sequence\Load Dates" DTS:LogicalAnd="True" DTS:ObjectName="Dimension 3" DTS:To="Package\Warehouse sequence\Load InternetSales"/></DTS:PrecedenceConstraints></DTS:Executable></DTS:Executables></DTS:Executable>

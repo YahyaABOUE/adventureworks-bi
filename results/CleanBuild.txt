@@ -1,0 +1,7 @@
+Regénération démarrée à 22:46...
+------ Début de la regénération globale : Projet : Reporting, Configuration : Debug ------
+------ Début de la regénération globale : Projet : Integration (SQL Server 2022) (modèle de déploiement de package), Configuration : Development ------
+------ Début de la regénération globale : Projet : Analysis, Configuration : Development ------
+========== Reconstruire tout : 3 réussi, 0 a échoué, 0 ignoré =========
+========== Regénérer s’est terminée à 22:46 et a duré 01,321 secondes ==========
+

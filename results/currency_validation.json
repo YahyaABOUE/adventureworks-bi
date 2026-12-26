@@ -1,0 +1,25 @@
+{
+  "single_file_rows": 1097,
+  "batch_rows_by_file": {
+    "Currency_ARS.txt": 1097,
+    "Currency_AUD.txt": 1097,
+    "Currency_BRL.txt": 1097,
+    "Currency_CAD.txt": 1097,
+    "Currency_CNY.txt": 1097,
+    "Currency_DEM.txt": 184,
+    "Currency_EUR.txt": 1097,
+    "Currency_FRF.txt": 184,
+    "Currency_GBP.txt": 1097,
+    "Currency_JPY.txt": 1097,
+    "Currency_MXN.txt": 1097,
+    "Currency_SAR.txt": 1097,
+    "Currency_USD.txt": 1097,
+    "Currency_VEB.txt": 1097
+  },
+  "batch_rows": 13532,
+  "unique_currency_date_pairs": 13532,
+  "duplicate_pairs": 0,
+  "first_date": "2005-07-01",
+  "last_date": "2008-07-01",
+  "end_of_day_rates_veb": 1097
+}

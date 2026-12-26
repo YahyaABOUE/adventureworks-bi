@@ -1,0 +1,59 @@
+﻿Lab1_LoadCurrencySingle  DTSER_SUCCESS (0)
+Le contexte de la base de données a été modifié en 'AdventureWorksDW2017'.
+Loaded|VEB
+------|---
+1097|0
+Lab1_LoadCurrencySingle  DTSER_SUCCESS (0)
+Le contexte de la base de données a été modifié en 'AdventureWorksDW2017'.
+Loaded|VEB
+------|---
+1097|0
+Lab1_LoadCurrencyBatch  DTSER_SUCCESS (0)
+Le contexte de la base de données a été modifié en 'AdventureWorksDW2017'.
+Loaded|VEB
+------|---
+13532|1097
+Le contexte de la base de données a été modifié en 'master'.
+Le contexte de la base de données a été modifié en 'BIA_Validation_63bbda5976'.
+Le contexte de la base de données a été modifié en 'BIA_Validation_63bbda5976'.
+load_by_SSIS  DTSER_SUCCESS (0)
+Le contexte de la base de données a été modifié en 'BIA_Validation_63bbda5976'.
+Customers|Products|Dates|Sales|Revenue
+---------|--------|-----|-----|-------
+18484|397|3652|60398|29358677.2207
+load_by_SSIS  DTSER_SUCCESS (0)
+Le contexte de la base de données a été modifié en 'BIA_Validation_63bbda5976'.
+Customers|Products|Dates|Sales|Revenue
+---------|--------|-----|-----|-------
+18484|397|3652|60398|29358677.2207
+Le contexte de la base de données a été modifié en 'sample_dwh'.
+Result
+------
+PASS: 60398 sales lines and 13532 currency rates reconciled
+Customers|Products|Dates|SalesLines|Units|SalesAmount
+---------|--------|-----|----------|-----|-----------
+18484|397|3652|60398|60398|29358677.2207
+name|state_desc
+----|----------
+AdventureWorks2017|ONLINE
+AdventureWorksDW2017|ONLINE
+sample_dwh|ONLINE
+Le contexte de la base de données a été modifié en 'AdventureWorksDW2017'.
+FactTable|Dimension
+---------|---------
+DimCustomer|DimGeography
+DimProduct|DimProductSubcategory
+DimProductSubcategory|DimProductCategory
+FactInternetSales|DimCurrency
+FactInternetSales|DimCustomer
+FactInternetSales|DimDate
+FactInternetSales|DimProduct
+FactInternetSales|DimPromotion
+FactInternetSales|DimSalesTerritory
+FactResellerSales|DimCurrency
+FactResellerSales|DimDate
+FactResellerSales|DimEmployee
+FactResellerSales|DimProduct
+FactResellerSales|DimPromotion
+FactResellerSales|DimReseller
+FactResellerSales|DimSalesTerritory

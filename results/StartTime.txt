@@ -1,0 +1,44 @@
+﻿Utilitaire d'ex�cution de package Microsoft (R) SQL Server
+Version 16.0.1000.6 for 64-bit
+Copyright (C) 2022 Microsoft. All rights reserved.
+
+D�marr��: 22:36:18
+DTExec�: l'ex�cution du package a retourn� DTSER_SUCCESS (0).
+D�marr��: 22:36:18
+Termin��: 22:36:22
+�coul��:  3.797 secondes
+rn|CustomerKey|CustomerDwKey|CurrentFlag|ValidFrom|ValidTo|MaritalStatus|CountryRegion|EmailChanged
+--|-----------|-------------|-----------|---------|-------|-------------|-------------|------------
+1|AW00011000|1|1|1900-01-01 00:00:00.000|NULL|M|Australia|1
+2|AW00011001|2|0|1900-01-01 00:00:00.000|2026-12-23 21:36:19.000|S|Australia|0
+2|AW00011001|6|1|2026-12-23 21:36:19.000|NULL|M|Australia|0
+3|AW00011002|3|0|1900-01-01 00:00:00.000|2026-12-23 21:36:19.000|M|Australia|0
+3|AW00011002|8|1|2026-12-23 21:36:19.000|NULL|M|Maroc|0
+4|AW00011003|4|0|1900-01-01 00:00:00.000|2026-12-23 21:36:19.000|S|Australia|0
+5|AW00011004|5|1|1900-01-01 00:00:00.000|NULL|S|Australia|0
+NULL|AW00011005|7|1|2026-12-23 21:36:19.000|NULL|S|Australia|0
+Result
+------
+PASS 1 : new, unchanged, Type 1, two Type 2, deletion
+Utilitaire d'ex�cution de package Microsoft (R) SQL Server
+Version 16.0.1000.6 for 64-bit
+Copyright (C) 2022 Microsoft. All rights reserved.
+
+D�marr��: 22:36:22
+DTExec�: l'ex�cution du package a retourn� DTSER_SUCCESS (0).
+D�marr��: 22:36:22
+Termin��: 22:36:24
+�coul��:  2 secondes
+rn|CustomerKey|CustomerDwKey|CurrentFlag|ValidFrom|ValidTo|MaritalStatus|CountryRegion|EmailChanged
+--|-----------|-------------|-----------|---------|-------|-------------|-------------|------------
+1|AW00011000|1|1|1900-01-01 00:00:00.000|NULL|M|Australia|1
+2|AW00011001|2|0|1900-01-01 00:00:00.000|2026-12-23 21:36:19.000|S|Australia|0
+2|AW00011001|6|1|2026-12-23 21:36:19.000|NULL|M|Australia|0
+3|AW00011002|3|0|1900-01-01 00:00:00.000|2026-12-23 21:36:19.000|M|Australia|0
+3|AW00011002|8|1|2026-12-23 21:36:19.000|NULL|M|Maroc|0
+4|AW00011003|4|0|1900-01-01 00:00:00.000|2026-12-23 21:36:19.000|S|Australia|0
+5|AW00011004|5|1|1900-01-01 00:00:00.000|NULL|S|Australia|0
+NULL|AW00011005|7|1|2026-12-23 21:36:19.000|NULL|S|Australia|0
+Result
+------
+PASS 2 : new, unchanged, Type 1, two Type 2, deletion

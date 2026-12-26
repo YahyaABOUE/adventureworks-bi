@@ -1,0 +1,5 @@
+SELECT
+ NON EMPTY { [Measures].[Sales Amount], [Measures].[Order Quantity], [Measures].[Discount Amount] } ON COLUMNS,
+ NON EMPTY [Date].[Calendar Year].[Calendar Year].MEMBERS ON ROWS
+FROM [InternetSalesCube]
+
